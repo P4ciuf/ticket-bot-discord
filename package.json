@@ -1,0 +1,49 @@
+{
+  "name": "ticket-bot-discord",
+  "version": "0.0.1",
+  "description": "A powerful Discord ticket bot with button-based ticket creation, automatic private channels, staff role support, ticket closing system, and conversation transcripts.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "bun --watch src/main.ts",
+    "start": "bun dist/src/main.js",
+    "register-commands": "bun scripts/registerCommands.ts",
+    "build": "tsc",
+    "lint": "eslint src/**/* --ext .ts",
+    "format": "prettier --write 'src/**/*.{ts,js}'",
+    "format:check": "prettier --check 'src/**/*.{ts,js}'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/P4ciuf/ticket-bot-discord.git"
+  },
+  "keywords": [
+    "discord-bot",
+    "ticketing-system",
+    "discordticketsystem",
+    "p4ciuf-discord-ticket-system"
+  ],
+  "author": "P4ciuf | https://github.com/P4ciuf",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/P4ciuf/ticket-bot-discord/issues"
+  },
+  "homepage": "https://github.com/P4ciuf/ticket-bot-discord#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.5.0",
+    "@typescript-eslint/eslint-plugin": "^8.57.1",
+    "@typescript-eslint/parser": "^8.57.1",
+    "eslint": "^10.0.3",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "globals": "^17.4.0",
+    "jiti": "^2.6.1",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.57.1"
+  },
+  "dependencies": {
+    "discord.js": "^14.25.1",
+    "dotenv": "^17.3.1"
+  }
+}
