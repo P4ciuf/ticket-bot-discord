@@ -7,7 +7,7 @@ const commands = [];
 const foldersPath = path.join(__dirname, "..", "src", "commands");
 
 const commandFiles = readdirSync(foldersPath).filter((file: string) =>
-  file.endsWith(".js"),
+  file.endsWith(".ts") || file.endsWith(".js"),
 );
 
 for (const file of commandFiles) {
