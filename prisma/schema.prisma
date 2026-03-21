@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model TicketSupportRole {
+  id        String   @id
+  roleId    String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ticketConfig TicketConfig @relation(fields: [id], references: [id])
+
+  @@map("ticket_support_roles")
+}
+
+model TicketConfig {
+  id                  String   @id @default(cuid())
+  guildId             String   @unique
+  transcriptChannelId String?
+  categoryId          String?  @unique
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  ticketSupportRoles TicketSupportRole[]
+
+  @@map("ticket_config")
+}
