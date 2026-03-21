@@ -1,10 +1,20 @@
 import { REST, Routes } from "discord.js";
 import { readdirSync } from "node:fs";
 import path from "node:path";
+import dotenv from "dotenv";
+
+dotenv.config({ path: [".env", ".env.local"] });
 
 const commands = [];
 
 const foldersPath = path.join(__dirname, "..", "src", "commands");
+
+const token = process.env.TOKEN
+const clientId = process.env.CLIENT_ID
+if (!token || !clientId) {
+  console.error("TOKEN or CLIENT_ID not found");
+  process.exit(1);
+}
 
 const commandFiles = readdirSync(foldersPath).filter((file: string) =>
   file.endsWith(".ts") || file.endsWith(".js"),
@@ -23,7 +33,7 @@ for (const file of commandFiles) {
   }
 }
 
-const rest = new REST().setToken(process.env.TOKEN as string);
+const rest = new REST().setToken(token);
 
 (async () => {
   try {
@@ -32,7 +42,7 @@ const rest = new REST().setToken(process.env.TOKEN as string);
     );
 
     const data = await rest.put(
-      Routes.applicationCommands(process.env.CLIENT_ID as string),
+      Routes.applicationCommands(clientId),
       { body: commands },
     );
 
