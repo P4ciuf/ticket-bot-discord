@@ -4,13 +4,18 @@
   "description": "A powerful Discord ticket bot with button-based ticket creation, automatic private channels, staff role support, ticket closing system, and conversation transcripts.",
   "main": "main.js",
   "scripts": {
-    "dev": "bun --watch src/main.ts",
-    "start": "bun dist/src/main.js",
-    "register-commands": "bun scripts/registerCommands.ts",
+    "start": "npm run build && npm run register-commands && node dist/src/main.js",
+    "register-commands": "npm run build && node dist/scripts/registerCommands.js",
     "build": "tsc",
     "lint": "eslint src/**/* --ext .ts",
     "format": "prettier --write 'src/**/*.{ts,js}'",
-    "format:check": "prettier --check 'src/**/*.{ts,js}'"
+    "format:check": "prettier --check 'src/**/*.{ts,js}'",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
+    "prisma:studio": "prisma studio",
+    "prisma:push": "prisma db push",
+    "prisma:reset": "prisma migrate reset"
   },
   "repository": {
     "type": "git",
@@ -40,10 +45,14 @@
     "globals": "^17.4.0",
     "jiti": "^2.6.1",
     "prettier": "^3.8.1",
+    "prisma": "^7.5.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.57.1"
   },
   "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.5.0",
+    "@prisma/client": "^7.5.0",
+    "discord-transcript-v2": "^1.0.16",
     "discord.js": "^14.25.1",
     "dotenv": "^17.3.1",
     "ms": "^2.1.3",
