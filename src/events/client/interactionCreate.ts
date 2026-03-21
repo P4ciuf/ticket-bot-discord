@@ -77,7 +77,7 @@ export default {
         logger.error(`Error in interaction ${interaction.id}:`, e);
 
         if (interaction.isRepliable()) {
-          await interaction.followUp(await createErrorEmbed(undefined, true));
+          await interaction.followUp({ embeds: [await createErrorEmbed()] });
         }
       } catch (err) {
         logger.error(`Error in error response to interaction ${interaction.id}:`, err);

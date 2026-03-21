@@ -5,7 +5,6 @@ import logger from "../utils/logger.js";
 import { Button, Command } from "../types/interactions.js";
 
 export class Loaders {
-  private readonly featuresPath: string;
   private loadCounts = {
     buttons: 0,
     commands: 0,
@@ -14,10 +13,6 @@ export class Loaders {
     menus: 0,
     modals: 0,
   };
-
-  constructor() {
-    this.featuresPath = path.join(__dirname, "..", "feature");
-  }
 
   public async LoadAll(): Promise<void> {
     await this.load("buttons", this.loadButton);
@@ -49,26 +44,13 @@ export class Loaders {
 
   private getPaths(type: string): string[] {
     const map: Record<string, string[]> = {
-      buttons: this.getFeaturePaths("handlers/buttons"),
-      commands: [path.join(__dirname, "..", "commands"), ...this.getFeaturePaths("commands")],
-      events: [path.join(__dirname, "..", "events"), ...this.getFeaturePaths("events")],
-      menus: this.getFeaturePaths("handlers/menus"),
-      modals: this.getFeaturePaths("handlers/modals"),
+      buttons: [path.join(__dirname, "..", "handlers", "buttons")],
+      commands: [path.join(__dirname, "..", "commands")],
+      events: [path.join(__dirname, "..", "events")],
+      menus: [path.join(__dirname, "..", "handlers", "menus")],
+      modals: [path.join(__dirname, "..", "handlers", "modals")],
     };
     return map[type] || [];
-  }
-
-  private getFeaturePaths(subPath: string): string[] {
-    if (!fs.existsSync(this.featuresPath)) {
-      return [];
-    }
-
-    const dirs = fs
-      .readdirSync(this.featuresPath, { withFileTypes: true })
-      .filter((d) => d.isDirectory())
-      .map((d) => path.join(this.featuresPath, d.name, subPath))
-      .filter((p) => fs.existsSync(p));
-    return dirs;
   }
 
   private async processDir(dir: string, handler: (p: string) => Promise<number>): Promise<number> {
@@ -138,8 +120,7 @@ export class Loaders {
         return 0;
       }
 
-      const key =
-        typeof btn.customId === "function" ? path.relative(this.featuresPath, p) : btn.customId;
+      const key = btn.customId;
       client.buttons.set(key, btn as Button);
       this.loadCounts.buttons++;
       return 1;

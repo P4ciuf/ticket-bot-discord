@@ -23,9 +23,8 @@ export async function createEmbed(
 
 export async function createErrorEmbed(
   err: string = "An error occurred during the interaction",
-  ephemeral: boolean = false,
-): Promise<InteractionReplyOptions> {
-  const embed = await createEmbed({
+): Promise<EmbedBuilder> {
+  return new EmbedBuilder({
     title: "❌ An error occurred",
     description: `\`\`\`${err}\`\`\``,
     color: 0xff0000,
@@ -34,11 +33,4 @@ export async function createErrorEmbed(
       icon_url: client.user?.displayAvatarURL({ extension: "webp" }),
     },
   });
-
-  const response: InteractionReplyOptions = {
-    embeds: embed.embeds,
-  };
-
-  if (ephemeral) response.flags = MessageFlags.Ephemeral;
-  return response;
 }
